@@ -1,0 +1,69 @@
+{
+  "name": "yt-dlp-gui",
+  "productName": "yt-dlp-gui",
+  "version": "0.1.0",
+  "description": "A desktop yt-dlp client — paste a link, pick a format, and yt-dlp-gui handles the rest.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "author": {
+    "name": "ilian"
+  },
+  "homepage": "https://github.com/IlianK/yt-dlp-gui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IlianK/yt-dlp-gui.git"
+  },
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron -c blue,magenta \"vite\" \"npm:dev:electron\"",
+    "dev:electron": "wait-on tcp:5173 && tsc -p electron/tsconfig.json && cross-env NODE_ENV=development electron .",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "cross-env NODE_ENV=production electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p electron/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "package": "npm run build && electron-builder",
+    "version": "node scripts/sync-version.mjs && git add shared/defaults.ts"
+  },
+  "dependencies": {
+    "@phosphor-icons/web": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.5",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2",
+    "vitest": "^2.0.5",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.ytdlpgui.app",
+    "productName": "yt-dlp-gui",
+    "icon": "build/icons",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icons/**/*",
+      "package.json"
+    ],
+    "publish": null,
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "AudioVideo",
+      "maintainer": "IlianK <72738411+IlianK@users.noreply.github.com>"
+    }
+  }
+}

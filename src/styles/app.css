@@ -1,0 +1,49 @@
+/* Copyright (C) 2026 ilian */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* App-shell chrome: page background, scrollbars, selects and the window frame. */
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #0f111c;
+}
+a { color: var(--color-accent); }
+a:hover { color: var(--color-accent-400); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: #3f424d;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+select.input {
+  appearance: none;
+  background-image: none;
+  cursor: pointer;
+}
+select.input option {
+  background: #232532;
+  color: #e9e9ed;
+}
+
+/* The BrowserWindow is the app window, so these two divs fill it edge to edge with no
+   padding, rounded corners or shadow of their own. */
+.ytdlpgui-shell {
+  height: 100vh;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.ytdlpgui-window {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+button { font: inherit; }
