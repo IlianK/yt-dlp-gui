@@ -1,7 +1,7 @@
 {
   "name": "yt-dlp-gui",
   "productName": "yt-dlp-gui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A desktop yt-dlp client — paste a link, pick a format, and yt-dlp-gui handles the rest.",
   "license": "GPL-3.0-or-later",
   "private": true,
