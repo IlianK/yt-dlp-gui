@@ -97,7 +97,7 @@ Or make the AppImage executable (`chmod +x yt-dlp-gui-*.AppImage`) and run it.
 
 ### Building from source
 
-You need **Node.js 20+** and npm.
+You need **Node.js 22.12+** and npm.
 
 ```bash
 git clone https://github.com/IlianK/yt-dlp-gui.git
@@ -105,6 +105,9 @@ cd yt-dlp-gui
 npm install
 npm run package
 ```
+
+`npm install` runs Electron's install script, which downloads the Electron binary. If your npm skips install scripts
+(`ignore-scripts=true`), run it yourself after each install or Electron update: `node node_modules/electron/install.js`.
 
 On Linux this writes an AppImage and a `.deb` to `release/`. To install a rebuild of the same version over an existing
 install, add `--reinstall` to the `apt install` command.

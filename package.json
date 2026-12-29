@@ -39,11 +39,11 @@
     "@vitejs/plugin-react": "^4.3.1",
     "concurrently": "^8.2.2",
     "cross-env": "^7.0.3",
-    "electron": "^32.0.0",
-    "electron-builder": "^25.0.5",
+    "electron": "^43.8.1",
+    "electron-builder": "^26.15.0",
     "typescript": "^5.5.4",
-    "vite": "^5.4.2",
-    "vitest": "^2.0.5",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12",
     "wait-on": "^7.2.0"
   },
   "build": {
@@ -61,7 +61,10 @@
     ],
     "publish": null,
     "linux": {
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "category": "AudioVideo",
       "maintainer": "IlianK <72738411+IlianK@users.noreply.github.com>"
     }
