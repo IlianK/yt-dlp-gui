@@ -164,14 +164,17 @@ npm run package     # build + electron-builder into release/
 `npm version` bumps the version in `package.json` (and, through the `version` script, the copy in
 `shared/defaults.ts` that Settings shows), commits it, and tags the commit (`v0.1.1` here). The version is part
 of the package file names, and apt only installs a `.deb` as an upgrade when its version is higher.
+`--ignore-scripts=false` makes sure that `version` script runs even if your npm config skips scripts; it only affects
+this project's own scripts here, not those of dependencies.
 
 ```bash
-npm version patch -m "Release %s"   # or minor / major
+npm version patch -m "Release %s" --ignore-scripts=false   # or minor / major
 npm run package
 git push --follow-tags
 ```
 
-Then create a GitHub release from the new tag and attach the AppImage and `.deb` from `release/`.
+Then create a GitHub release from the new tag and attach the AppImage, `.deb` and `SHA256SUMS` from `release/`.
+`npm run package` writes `SHA256SUMS` for the packages it just built, so upload all three from the same run.
 
 ## Where things live
 

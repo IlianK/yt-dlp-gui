@@ -23,7 +23,7 @@
     "start": "cross-env NODE_ENV=production electron .",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p electron/tsconfig.json --noEmit",
     "test": "vitest run",
-    "package": "npm run build && electron-builder",
+    "package": "npm run build && electron-builder && node scripts/checksums.mjs",
     "version": "node scripts/sync-version.mjs && git add shared/defaults.ts"
   },
   "dependencies": {
