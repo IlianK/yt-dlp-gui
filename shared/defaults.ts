@@ -4,7 +4,7 @@
 import { defaultAdvancedState } from './fields';
 import type { AdvancedState, BehaviourFlag, LibraryRule, Preset, PlaylistMode } from './types';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.1.1';
 export const MAX_PARALLEL_SLOTS = 3;
 
 export interface ExtraDef {
